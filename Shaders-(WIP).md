@@ -38,8 +38,8 @@ is supposed to add a blur effect onto the camera in `camera` but it doesn't for 
 adds a VCR effect onto the the camera in `camera` (the shader used in sunshine in the sonic.exe mod)
 
 * `glitchFactor` - the glitch amount added
-* `distortion` - would you care for some distortion, m'lady? true by default
-* `perspectiveOn` - perspective? true by default
+* `distortion` - distortion or nah? true by default
+* `perspectiveOn` - perspective or nah? true by default
 * `vignetteMoving` - moves vignette, true by default
 
 
@@ -73,30 +73,40 @@ inverts the colors of the camera in `camera`
 # EVERYTHING BEYOND THIS POINT IS A WIP
 
 
-### Lua_helper.add_callback(lua, "addGreyscaleEffect", function(camera:String) 
+### addGreyscaleEffect(camera:String) 
 
 makes the camera in `camera` black and white!
 
-### Lua_helper.add_callback(lua, "addGrayscaleEffect", function(camera:String) 
+### addGrayscaleEffect(camera:String) 
 
 does the same thing as addGreyscaleEffect
 
-### add3DEffect(camera:String,xrotation:Float=0,yrotation:Float=0,zrotation:Float=0,depth:Float=0) 
+### add3DEffect(camera:String, xrotation:Float=0, yrotation:Float=0, zrotation:Float=0, depth:Float=0) 
 
-makes the camera in `camera` 3D! _(doesn't make them a 3D model, just makes them a flat surface that can be rotated. (that would be cool tho))_
+makes the camera in `camera` 3D! _(doesn't make them a 3D model, just rotates the image and messes up sprites if it's an animated sprite. (that would be cool tho))_
 
 * `xrotation` - rotation on the x axis
-* `xrotation` - rotation on the x axis
-* `xrotation` - rotation on the x axis
-* `depth` - depth of it (not really sure what this does)
+* `yrotation` - rotation on the x axis
+* `zrotation` - rotation on the x axis
+* `depth` - zoom of the image
 
 
-### Lua_helper.add_callback(lua, "addBloomEffect", function(camera:String,intensity:Float = 0.35,blurSize:Float=1.0)
+### addBloomEffect(camera:String, intensity:Float = 0.35, blurSize:Float=1.0)
+
+adds a bloom effect onto the camera in `camera`
+
+* `intensity` - how intense the bloom is
+* `blurSize` - how much it'll blur the light parts
+
+### addHueShiftEffect(camera:String,hueCol:Float = 0, satCol:Float = 0, valCol:Float = 0)
+
+### addHQXEffect()
+
+adds a HQX filter onto the camera in `camera` and makes it _smooth_ if it's pixelized (satisfaction not guaranteed)
 
 
-### Lua_helper.add_callback(lua, "addHueShiftEffect", function(camera:String,hueCol:Float = 0, satCol:Float = 0, valCol:Float = 0)
+### clearEffects(camera:String)
 
-
-### Lua_helper.add_callback(lua, "clearEffects", function(camera:String)
+removes all shaders from the camera in `camera`
 
 
